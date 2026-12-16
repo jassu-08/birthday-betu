@@ -1,583 +1,1325 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday Betu</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090708">
+  <title>Happy Birthday Betu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #090708;
+      --black-soft: #100b0d;
+      --burgundy: #480d1d;
+      --burgundy-light: #67152b;
+      --red: #ed263e;
+      --red-bright: #ff334d;
+      --ivory: #f5eee4;
+      --muted: #b9aeb0;
+      --champagne: #c9a878;
+      --line: rgba(201,168,120,.22);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Manrope", Arial, sans-serif;
+    }
 
-<style>
-:root {
-  --black: #090708;
-  --burgundy: #480d1d;
-  --red: #d21f38;
-  --ivory: #f5eee4;
-  --champagne: #c9a878;
-}
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
+    body {
+      margin: 0;
+      color: var(--ivory);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(91,13,33,.16), transparent 48%),
+        var(--black);
+      font-family: var(--sans);
+      overflow-x: hidden;
+      cursor: auto;
+    }
 
-body {
-  background: var(--black);
-  color: var(--ivory);
-  font-family: 'Manrope', sans-serif;
-  overflow-x: hidden;
-}
+    body.custom-cursor-active,
+    body.custom-cursor-active * {
+      cursor: none !important;
+    }
 
-nav {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  padding: 18px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: rgba(9,7,8,.88);
-  backdrop-filter: blur(12px);
-  z-index: 100;
-  border-bottom: 1px solid rgba(201,168,120,.2);
-}
+    a, button { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
 
-nav .logo {
-  font-family: 'Cormorant Garamond', serif;
-  letter-spacing: 2px;
-  color: var(--champagne);
-}
+    /* CUSTOM CURSOR: red star, soft aura and sparkle trail */
 
-nav a {
-  color: var(--ivory);
-  text-decoration: none;
-  font-size: 12px;
-  margin-left: 18px;
-  transition: .3s;
-}
+    .cursor-aura {
+      position: fixed;
+      z-index: 9998;
+      pointer-events: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      transform: translate(-50%,-50%);
+      background: radial-gradient(
+        circle,
+        rgba(255,35,62,.34) 0%,
+        rgba(237,38,62,.13) 42%,
+        transparent 72%
+      );
+      filter: blur(2px);
+      opacity: 0;
+      transition: width .2s, height .2s, opacity .2s;
+    }
 
-nav a:hover {
-  color: var(--red);
-}
+    .custom-cursor {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      width: 22px;
+      height: 22px;
+      transform: translate(-50%,-50%);
+      opacity: 0;
+      transition: transform .12s ease, opacity .2s;
+      filter:
+        drop-shadow(0 0 5px rgba(255,40,65,.95))
+        drop-shadow(0 0 12px rgba(237,38,62,.65));
+    }
 
-section {
-  padding: 110px 8%;
-  min-height: 75vh;
-}
+    .custom-cursor svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
 
-h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(38px, 6vw, 60px);
-  text-align: center;
-  margin-bottom: 18px;
-}
+    .custom-cursor .star-core {
+      fill: #ff304c;
+      stroke: #ffd6d9;
+      stroke-width: .7;
+    }
 
-.subtitle {
-  text-align: center;
-  color: #b9aaa8;
-  margin-bottom: 50px;
-}
+    .custom-cursor .star-glint { fill: #fff1e8; }
 
-/* OPENING */
+    .cursor-aura.visible,
+    .custom-cursor.visible { opacity: 1; }
 
-#opening {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 42%, rgba(190,15,42,.38), transparent 48%),
-    linear-gradient(140deg, #090708, #210912, #090708);
-}
+    .cursor-aura.hovering {
+      width: 54px;
+      height: 54px;
+    }
 
-#opening::before {
-  content: "";
-  position: absolute;
-  width: 450px;
-  height: 450px;
-  background: rgba(205,20,48,.15);
-  filter: blur(100px);
-  border-radius: 50%;
-}
+    .custom-cursor.hovering {
+      transform: translate(-50%,-50%) scale(1.25) rotate(18deg);
+    }
 
-.label {
-  color: var(--champagne);
-  letter-spacing: 5px;
-  font-size: 11px;
-  margin-bottom: 25px;
-  animation: shimmer 3s infinite;
-}
+    .cursor-spark {
+      position: fixed;
+      z-index: 9997;
+      pointer-events: none;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ff5368;
+      box-shadow: 0 0 8px 2px rgba(255,40,65,.75);
+      animation: sparkFade .55s ease-out forwards;
+    }
 
-@keyframes shimmer {
-  50% { opacity: .55; }
-}
+    @keyframes sparkFade {
+      from {
+        opacity: .95;
+        transform: translate(-50%,-50%) scale(1);
+      }
+      to {
+        opacity: 0;
+        transform: translate(-50%,-50%) scale(.1) translateY(8px);
+      }
+    }
 
-.main-title {
-  font-family: 'Fredoka', sans-serif;
-  font-size: clamp(42px, 8vw, 90px);
-  color: var(--ivory);
-  line-height: 1.1;
-  position: relative;
-  text-shadow: 0 0 35px rgba(220,25,55,.25);
-}
+    @media (hover: none), (pointer: coarse) {
+      .custom-cursor,
+      .cursor-aura,
+      .cursor-spark {
+        display: none !important;
+      }
 
-.opening-subtitle {
-  margin-top: 20px;
-  color: #d8c9c4;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 25px;
-}
+      body, body * { cursor: auto !important; }
+    }
 
-.open-btn {
-  margin-top: 55px;
-  padding: 18px 38px;
-  background: linear-gradient(145deg, #9e1830, #4a0b1c);
-  color: white;
-  border: 1px solid var(--champagne);
-  border-radius: 5px;
-  font-family: 'Manrope', sans-serif;
-  font-weight: 800;
-  letter-spacing: 3px;
-  cursor: pointer;
-  box-shadow: 0 8px 0 #260610, 0 15px 30px #000;
-  transition: .25s;
-  position: relative;
-}
+    /* NAVIGATION */
 
-.open-btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 0 #260610, 0 20px 35px rgba(210,31,56,.25);
-}
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 1000;
+      min-height: 68px;
+      padding: 0 clamp(18px,5vw,72px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: rgba(9,7,8,.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,168,120,.13);
+    }
 
-.open-btn:active {
-  transform: translateY(5px);
-  box-shadow: 0 2px 0 #260610;
-}
+    .brand {
+      color: var(--ivory);
+      text-decoration: none;
+      font-family: var(--serif);
+      font-size: 22px;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
 
-/* COMMON */
+    .brand span {
+      color: var(--red-bright);
+      text-shadow: 0 0 12px rgba(255,48,76,.8);
+    }
 
-.content {
-  max-width: 1000px;
-  margin: auto;
-}
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px,2.2vw,30px);
+    }
 
-.card {
-  background: linear-gradient(145deg, #1b1115, #100b0d);
-  border: 1px solid rgba(201,168,120,.25);
-  border-radius: 12px;
-  padding: 25px;
-}
+    .navlinks a {
+      color: #d7cbd0;
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
 
-/* MEMORY JAR */
+    .navlinks a:hover { color: var(--red-bright); }
 
-.jar-area {
-  text-align: center;
-}
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ivory);
+      padding: 8px 11px;
+    }
 
-.jar {
-  width: 145px;
-  height: 180px;
-  margin: 35px auto 25px;
-  border: 3px solid rgba(201,168,120,.75);
-  border-radius: 25px 25px 40px 40px;
-  background: linear-gradient(140deg, rgba(210,31,56,.18), rgba(255,255,255,.03));
-  position: relative;
-  box-shadow: 0 0 35px rgba(210,31,56,.12);
-}
+    /* OPENING */
 
-.jar::before {
-  content: "";
-  position: absolute;
-  width: 75px;
-  height: 18px;
-  background: var(--champagne);
-  border-radius: 5px;
-  top: -17px;
-  left: 32px;
-}
+    .hero {
+      min-height: 100svh;
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 120px 22px 80px;
+      text-align: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 38% 35% at 50% 42%, rgba(232,25,54,.27), transparent 74%),
+        radial-gradient(ellipse 75% 70% at 50% 100%, rgba(72,13,29,.24), transparent 70%),
+        #090708;
+    }
 
-.jar::after {
-  content: "✦";
-  color: var(--champagne);
-  font-size: 45px;
-  position: absolute;
-  top: 55px;
-  left: 49px;
-}
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: min(80vw,900px);
+      height: min(80vw,900px);
+      border-radius: 50%;
+      left: 50%;
+      top: 42%;
+      transform: translate(-50%,-50%);
+      background: radial-gradient(
+        circle,
+        rgba(255,35,62,.12),
+        rgba(255,35,62,.035) 35%,
+        transparent 68%
+      );
+      filter: blur(22px);
+      pointer-events: none;
+    }
 
-.action-btn {
-  background: var(--burgundy);
-  color: var(--ivory);
-  border: 1px solid var(--champagne);
-  padding: 13px 25px;
-  border-radius: 5px;
-  cursor: pointer;
-  letter-spacing: 2px;
-  transition: .3s;
-}
+    .hero-inner {
+      position: relative;
+      max-width: 950px;
+    }
 
-.action-btn:hover {
-  background: var(--red);
-}
+    .eyebrow {
+      display: inline-block;
+      color: var(--champagne);
+      font-size: 10px;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: labelShimmer 4s ease-in-out infinite;
+    }
 
-.memory-box {
-  display: none;
-  max-width: 550px;
-  height: 260px;
-  overflow-y: auto;
-  margin: 30px auto;
-  text-align: left;
-  padding: 25px;
-}
+    @keyframes labelShimmer {
+      0%,100% {
+        text-shadow: 0 0 0 transparent;
+        opacity: .82;
+      }
+      50% {
+        text-shadow: 0 0 12px rgba(201,168,120,.55);
+        opacity: 1;
+      }
+    }
 
-.memory {
-  padding: 16px;
-  margin-bottom: 12px;
-  border-left: 2px solid var(--red);
-  background: rgba(255,255,255,.035);
-  line-height: 1.7;
-}
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(54px,10vw,118px);
+      line-height: .86;
+      letter-spacing: .025em;
+      color: var(--ivory);
+      text-shadow: 0 5px 40px rgba(0,0,0,.35);
+    }
 
-/* REASONS */
+    .hero-subtitle {
+      margin: 27px 0 38px;
+      color: #d7c7c8;
+      font-family: var(--serif);
+      font-size: clamp(20px,3vw,29px);
+      font-style: italic;
+    }
 
-.reasons {
-  max-width: 750px;
-  margin: auto;
-  display: grid;
-  gap: 15px;
-}
+    .file-button {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 205px;
+      padding: 17px 29px;
+      border: 1px solid rgba(244,211,190,.5);
+      border-radius: 7px;
+      color: #fff0e8;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      font-size: 10px;
+      font-weight: 800;
+      background: linear-gradient(145deg,#8c1831 0%,#4c0c1c 55%,#260710 100%);
+      box-shadow:
+        0 8px 0 #21060e,
+        0 12px 24px rgba(0,0,0,.55),
+        inset 0 1px 0 rgba(255,255,255,.22),
+        0 0 25px rgba(237,38,62,.15);
+      transform: translateY(0);
+      transition: transform .2s, box-shadow .2s, filter .2s;
+    }
 
-.reason {
-  padding: 18px 22px;
-  border: 1px solid rgba(201,168,120,.2);
-  border-radius: 8px;
-  background: #171014;
-  transition: .3s;
-}
+    .file-button::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(201,168,120,.22);
+      border-radius: 4px;
+      z-index: -1;
+    }
 
-.reason:hover {
-  border-color: var(--red);
-  transform: translateX(5px);
-}
+    .file-button:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.12);
+      box-shadow:
+        0 11px 0 #21060e,
+        0 17px 30px rgba(0,0,0,.55),
+        0 0 32px rgba(237,38,62,.3);
+    }
 
-.check {
-  color: var(--red);
-  font-weight: 800;
-  margin-right: 12px;
-}
+    .file-button:active {
+      transform: translateY(5px);
+      box-shadow: 0 3px 0 #21060e, 0 8px 18px rgba(0,0,0,.5);
+    }
 
-/* GALLERY */
+    .hero-note {
+      margin-top: 27px;
+      font-size: 9px;
+      color: #8d7f82;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
+    .hero.hide {
+      animation: heroFade 1.25s ease forwards;
+      pointer-events: none;
+    }
 
-.gallery img {
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid rgba(201,168,120,.25);
-  cursor: pointer;
-  transition: .3s;
-}
+    @keyframes heroFade {
+      to {
+        opacity: 0;
+        transform: scale(1.025);
+        visibility: hidden;
+      }
+    }
 
-.gallery img:hover {
-  transform: scale(1.025);
-  border-color: var(--red);
-}
+    /* MAIN CONTENT */
 
-#lightbox {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.95);
-  z-index: 200;
-  justify-content: center;
-  align-items: center;
-  padding: 30px;
-}
+    main {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1s ease;
+    }
 
-#lightbox img {
-  max-width: 90%;
-  max-height: 85vh;
-  object-fit: contain;
-}
+    main.revealed {
+      opacity: 1;
+      visibility: visible;
+    }
 
-#lightbox button {
-  position: absolute;
-  top: 25px;
-  right: 30px;
-  background: transparent;
-  color: white;
-  border: none;
-  font-size: 35px;
-  cursor: pointer;
-}
+    .section {
+      width: min(1100px, calc(100% - 44px));
+      margin: 0 auto;
+      padding: 112px 0;
+    }
 
-/* LETTER */
+    .section-kicker {
+      color: var(--champagne);
+      font-size: 9px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
 
-.letter {
-  max-width: 700px;
-  margin: auto;
-  min-height: 250px;
-  line-height: 2;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 22px;
-  color: #e7d9d1;
-  white-space: pre-wrap;
-}
+    .section-title {
+      font: 600 clamp(42px,6vw,66px)/.95 var(--serif);
+      margin: 0 0 18px;
+      color: var(--ivory);
+    }
 
-/* GAME */
+    .section-intro {
+      max-width: 600px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 13px;
+    }
 
-.game-box {
-  max-width: 550px;
-  margin: auto;
-  text-align: center;
-}
+    .section-rule {
+      width: 58px;
+      height: 1px;
+      background: linear-gradient(90deg,var(--red),transparent);
+      margin: 26px 0 34px;
+    }
 
-.hidden-message {
-  display: none;
-  margin-top: 25px;
-  color: var(--champagne);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 25px;
-}
+    /* MEMORY JAR */
 
-/* FOOTER */
+    .memory-section {
+      border-top: 1px solid rgba(201,168,120,.1);
+    }
 
-footer {
-  text-align: center;
-  padding: 35px;
-  color: #8f7e7e;
-  border-top: 1px solid rgba(201,168,120,.15);
-  font-size: 12px;
-}
+    .jar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(32px,8vw,100px);
+      flex-wrap: wrap;
+      margin-top: 45px;
+    }
 
-@media(max-width:700px) {
-  nav {
-    padding: 15px 4%;
-  }
+    .jar-art {
+      width: 190px;
+      height: 220px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 15px 28px rgba(0,0,0,.45));
+    }
 
-  nav a {
-    margin-left: 8px;
-    font-size: 10px;
-  }
+    .jar-lid {
+      position: absolute;
+      top: 12px;
+      width: 90px;
+      height: 17px;
+      border: 1px solid #a87d59;
+      border-radius: 5px;
+      background: linear-gradient(#b78d65,#69452e);
+    }
 
-  .gallery {
-    grid-template-columns: repeat(2, 1fr);
-  }
+    .jar-neck {
+      position: absolute;
+      top: 28px;
+      width: 82px;
+      height: 28px;
+      border: 1px solid rgba(201,168,120,.7);
+      border-bottom: 0;
+      background: rgba(120,35,51,.35);
+    }
 
-  .gallery img {
-    height: 180px;
-  }
+    .jar-body {
+      position: absolute;
+      top: 48px;
+      width: 150px;
+      height: 155px;
+      border: 2px solid rgba(201,168,120,.7);
+      border-radius: 28px 28px 38px 38px;
+      background: linear-gradient(
+        135deg,
+        rgba(255,255,255,.12),
+        rgba(94,12,31,.35) 55%,
+        rgba(255,255,255,.04)
+      );
+      box-shadow:
+        inset 0 0 25px rgba(255,255,255,.06),
+        0 0 28px rgba(237,38,62,.09);
+    }
 
-  section {
-    padding: 95px 6%;
-  }
-}
-</style>
+    .jar-body::before {
+      content: "";
+      position: absolute;
+      left: 18px;
+      top: 17px;
+      width: 18px;
+      height: 90px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      filter: blur(5px);
+    }
+
+    .jar-stars {
+      position: absolute;
+      top: 91px;
+      color: #efb8a6;
+      font-size: 22px;
+      text-shadow: 0 0 12px rgba(255,50,75,.8);
+    }
+
+    .jar-side { max-width: 470px; }
+
+    .outline-button {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 13px 22px;
+      color: var(--ivory);
+      border: 1px solid rgba(201,168,120,.55);
+      border-radius: 3px;
+      background: rgba(72,13,29,.28);
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      font-size: 9px;
+      font-weight: 800;
+      transition: background .2s,border-color .2s,transform .2s;
+    }
+
+    .outline-button:hover {
+      background: rgba(237,38,62,.14);
+      border-color: var(--red);
+      transform: translateY(-2px);
+    }
+
+    .memory-box {
+      display: none;
+      width: min(100%,470px);
+      max-height: 230px;
+      overflow: auto;
+      margin-top: 23px;
+      padding: 17px 19px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: rgba(255,255,255,.025);
+      scrollbar-color: var(--burgundy-light) #171014;
+    }
+
+    .memory-box.open {
+      display: block;
+      animation: reveal .45s ease;
+    }
+
+    .memory-item {
+      padding: 13px 0;
+      color: #d9cdd0;
+      font: italic 19px/1.45 var(--serif);
+      border-bottom: 1px solid rgba(201,168,120,.12);
+    }
+
+    .memory-item:last-child { border: 0; }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* REASONS */
+
+    .reasons-section {
+      background: linear-gradient(180deg,transparent,rgba(72,13,29,.12),transparent);
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 13px;
+      margin-top: 36px;
+    }
+
+    .reason {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 17px 19px;
+      border: 1px solid rgba(201,168,120,.19);
+      border-radius: 5px;
+      background: rgba(255,255,255,.025);
+      color: #e5dadd;
+      font-size: 13px;
+      line-height: 1.55;
+      transition: transform .2s,border-color .2s,background .2s;
+    }
+
+    .reason:hover {
+      transform: translateY(-3px);
+      border-color: rgba(237,38,62,.5);
+      background: rgba(72,13,29,.18);
+    }
+
+    .check {
+      color: var(--red-bright);
+      font-size: 17px;
+      text-shadow: 0 0 10px rgba(237,38,62,.5);
+      flex: 0 0 auto;
+    }
+
+    /* PHOTO GALLERY */
+
+    .gallery-section {
+      border-top: 1px solid rgba(201,168,120,.1);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 14px;
+      margin-top: 38px;
+    }
+
+    .photo-card {
+      position: relative;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid rgba(201,168,120,.22);
+      border-radius: 4px;
+      background: linear-gradient(145deg,#2b1018,#100b0d);
+      color: #bcaeb0;
+      display: grid;
+      place-items: center;
+      transition: transform .25s,border-color .25s;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(237,38,62,.65);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .45s;
+    }
+
+    .photo-card:hover img { transform: scale(1.04); }
+
+    .photo-placeholder {
+      font: italic 20px var(--serif);
+      text-align: center;
+      padding: 15px;
+    }
+
+    .photo-card img[src=""],
+    .photo-card img:not([src]) { display: none; }
+
+    .gallery-help {
+      color: #8e8184;
+      font-size: 10px;
+      margin-top: 18px;
+      line-height: 1.7;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(0,0,0,.93);
+      align-items: center;
+      justify-content: center;
+      padding: 60px 70px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: min(88vw,1000px);
+      max-height: 82vh;
+      object-fit: contain;
+      box-shadow: 0 15px 60px rgba(0,0,0,.65);
+    }
+
+    .lightbox button {
+      position: absolute;
+      border: 0;
+      background: transparent;
+      color: var(--ivory);
+      font-size: 34px;
+      padding: 12px;
+    }
+
+    .lightbox .close { top: 16px; right: 25px; }
+    .lightbox .prev { left: 20px; top: 50%; }
+    .lightbox .next { right: 20px; top: 50%; }
+
+    /* BIRTHDAY LETTER */
+
+    .letter-section {
+      border-top: 1px solid rgba(201,168,120,.1);
+    }
+
+    .letter-card {
+      max-width: 790px;
+      margin: 35px auto 0;
+      padding: clamp(25px,5vw,55px);
+      border: 1px solid rgba(201,168,120,.25);
+      border-radius: 5px;
+      background: linear-gradient(
+        135deg,
+        rgba(255,255,255,.035),
+        rgba(72,13,29,.14)
+      );
+      box-shadow: 0 20px 55px rgba(0,0,0,.2);
+    }
+
+    .letter-label {
+      color: var(--champagne);
+      font-size: 9px;
+      letter-spacing: .23em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .letter-edit {
+      min-height: 190px;
+      outline: none;
+      color: #e9dfe0;
+      font: italic 22px/1.65 var(--serif);
+      white-space: pre-wrap;
+    }
+
+    .letter-edit:empty::before {
+      content: "Write your letter here when you're ready...";
+      color: #786b6e;
+    }
+
+    .letter-tip {
+      color: #8e8184;
+      font-size: 10px;
+      margin-top: 22px;
+      line-height: 1.7;
+    }
+
+    /* SECRET GAME PLACEHOLDER */
+
+    .game-section {
+      border-top: 1px solid rgba(201,168,120,.1);
+      text-align: center;
+    }
+
+    .game-panel {
+      max-width: 650px;
+      margin: 35px auto 0;
+      padding: 38px 25px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      border-radius: 5px;
+    }
+
+    .game-symbol {
+      color: var(--red-bright);
+      font-size: 30px;
+      text-shadow: 0 0 18px rgba(237,38,62,.5);
+    }
+
+    .game-panel p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .footer {
+      padding: 30px 20px 45px;
+      text-align: center;
+      color: #786d70;
+      font-size: 9px;
+      letter-spacing: .16em;
+      border-top: 1px solid rgba(201,168,120,.1);
+    }
+
+    .footer span { color: var(--red-bright); }
+
+    /* MOBILE */
+
+    @media (max-width:760px) {
+      .topbar { min-height: 62px; }
+
+      .menu-toggle { display: block; }
+
+      .navlinks {
+        display: none;
+        position: absolute;
+        top: 61px;
+        left: 0;
+        right: 0;
+        padding: 18px 24px 22px;
+        background: rgba(9,7,8,.97);
+        border-bottom: 1px solid var(--line);
+        flex-wrap: wrap;
+      }
+
+      .navlinks.open { display: flex; }
+      .navlinks a { font-size: 9px; }
+      .reasons-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+      .section { padding: 82px 0; }
+      .jar-wrap { gap: 20px; }
+    }
+  </style>
 </head>
 
 <body>
 
-<nav>
-  <div class="logo">THE BETU ARCHIVE ✦</div>
-  <div>
-    <a href="#memories">MEMORIES</a>
-    <a href="#reasons">YOU</a>
-    <a href="#gallery">GALLERY</a>
-    <a href="#letter">LETTER</a>
+  <!-- CUSTOM CURSOR ELEMENTS -->
+
+  <div class="cursor-aura" id="cursorAura"></div>
+
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <svg viewBox="0 0 32 32">
+      <path class="star-core" d="M16 1.8 19.8 11.8 30.2 16 19.8 20.2 16 30.2 12.2 20.2 1.8 16 12.2 11.8Z"/>
+      <circle class="star-glint" cx="16" cy="16" r="2.2"/>
+    </svg>
   </div>
-</nav>
 
-<!-- 1. OPENING -->
+  <!-- NAVIGATION -->
 
-<section id="opening">
-  <div class="label">SOMETHING MADE FOR YOU</div>
+  <header class="topbar">
+    <a class="brand" href="#home">THE BETU ARCHIVE <span>✦</span></a>
 
-  <h1 class="main-title">HAPPY BIRTHDAY<br>BETU</h1>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
 
-  <p class="opening-subtitle">it's your day today, enjoy!</p>
+    <nav class="navlinks" id="navlinks">
+      <a href="#memories">Memory Jar</a>
+      <a href="#reasons">Reasons</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#letter">Letter</a>
+      <a href="#game">Secret</a>
+    </nav>
+  </header>
 
-  <button class="open-btn" onclick="openArchive()">
-    OPEN THE FILE
-  </button>
-</section>
+  <!-- OPENING CEREMONY -->
 
-<main id="archive" style="display:none;">
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="eyebrow">SOMETHING MADE FOR YOU</div>
 
-<!-- 2. MEMORY JAR -->
+      <h1>HAPPY BIRTHDAY<br>BETU</h1>
 
-<section id="memories">
-  <div class="content jar-area">
-    <h2>Memory Jar</h2>
-    <p class="subtitle">A little collection of moments worth keeping.</p>
+      <p class="hero-subtitle">it's your day today, enjoy!</p>
 
-    <div class="jar"></div>
+      <button class="file-button" id="openFile">OPEN THE FILE</button>
 
-    <button class="action-btn" onclick="toggleJar()">
-      OPEN THE JAR
-    </button>
-
-    <div class="memory-box card" id="memoryBox">
-
-      <!-- ADD YOUR MEMORIES HERE -->
-
-      <div class="memory">Your first memory goes here.</div>
-      <div class="memory">Your second memory goes here.</div>
-      <div class="memory">Your third memory goes here.</div>
-
-    </div>
-  </div>
-</section>
-
-<!-- 3. REASONS WHY YOU'RE AMAZING -->
-
-<section id="reasons">
-  <div class="content">
-    <h2>Reasons Why You're Amazing</h2>
-    <p class="subtitle">A few things that deserve to be said.</p>
-
-    <div class="reasons">
-
-      <!-- EDIT THESE REASONS -->
-
-      <div class="reason"><span class="check">✓</span> Your reason goes here.</div>
-      <div class="reason"><span class="check">✓</span> Your reason goes here.</div>
-      <div class="reason"><span class="check">✓</span> Your reason goes here.</div>
-      <div class="reason"><span class="check">✓</span> Your reason goes here.</div>
-      <div class="reason"><span class="check">✓</span> Your reason goes here.</div>
-
-    </div>
-  </div>
-</section>
-
-<!-- 4. PHOTO GALLERY -->
-
-<section id="gallery">
-  <div class="content">
-    <h2>The Gallery</h2>
-    <p class="subtitle">Some moments, kept here.</p>
-
-    <div class="gallery">
-
-      <!--
-      ADD YOUR PHOTOS TO YOUR GITHUB REPOSITORY
-      Create a folder named images.
-      Replace these filenames with your actual photo filenames.
-      -->
-
-      <img src="images/photo1.jpg" alt="Memory 1" onclick="showPhoto(this)">
-      <img src="images/photo2.jpg" alt="Memory 2" onclick="showPhoto(this)">
-      <img src="images/photo3.jpg" alt="Memory 3" onclick="showPhoto(this)">
-      <img src="images/photo4.jpg" alt="Memory 4" onclick="showPhoto(this)">
-      <img src="images/photo5.jpg" alt="Memory 5" onclick="showPhoto(this)">
-      <img src="images/photo6.jpg" alt="Memory 6" onclick="showPhoto(this)">
-
-    </div>
-  </div>
-</section>
-
-<div id="lightbox" onclick="closePhoto()">
-  <button onclick="closePhoto()">×</button>
-  <img id="largePhoto" src="" alt="Enlarged photo">
-</div>
-
-<!-- 5. BIRTHDAY LETTER -->
-
-<section id="letter">
-  <div class="content">
-    <h2>A Letter For You</h2>
-    <p class="subtitle">A little space for words that matter.</p>
-
-    <div class="letter card" contenteditable="true">
-      Write your birthday letter here...
-    </div>
-  </div>
-</section>
-
-<!-- 6. SECRET MINI-GAME -->
-
-<section id="game">
-  <div class="game-box">
-    <h2>One Last Thing...</h2>
-    <p class="subtitle">There's something waiting for you.</p>
-
-    <div class="card">
-      <p>Unlock the surprise.</p>
-      <br>
-
-      <button class="action-btn" onclick="unlockMessage()">
-        UNLOCK
-      </button>
-
-      <div class="hidden-message" id="secretMessage">
-        Your secret message will go here. ✦
+      <div class="hero-note">
+        a little archive of moments, memories &amp; you
       </div>
     </div>
+  </section>
+
+  <!-- MAIN WEBSITE -->
+
+  <main id="mainContent">
+
+    <!-- MEMORY JAR -->
+
+    <section class="section memory-section" id="memories">
+
+      <div class="section-kicker">01 / kept safe</div>
+
+      <h2 class="section-title">Memory Jar</h2>
+
+      <p class="section-intro">
+        A few little moments worth keeping. Open the jar and take your time.
+      </p>
+
+      <div class="section-rule"></div>
+
+      <div class="jar-wrap">
+
+        <div class="jar-art" aria-label="Illustration of a glowing memory jar">
+          <div class="jar-lid"></div>
+          <div class="jar-neck"></div>
+          <div class="jar-body"></div>
+          <div class="jar-stars">✦　✧　✦</div>
+        </div>
+
+        <div class="jar-side">
+
+          <h3 style="font:500 30px var(--serif);margin:0 0 8px;">
+            Little things, kept here.
+          </h3>
+
+          <p class="section-intro">
+            Some memories don't need a grand frame. They're special just because they're ours.
+          </p>
+
+          <button class="outline-button" id="openJar">OPEN THE JAR</button>
+
+          <div class="memory-box" id="memoryBox">
+            <!-- REPLACE THESE WITH YOUR OWN MEMORIES -->
+
+            <div class="memory-item">Your first memory goes here.</div>
+            <div class="memory-item">Add another little moment here.</div>
+            <div class="memory-item">And one more, because why not.</div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REASONS WHY YOU'RE AMAZING -->
+
+    <section class="section reasons-section" id="reasons">
+
+      <div class="section-kicker">02 / a few reminders</div>
+
+      <h2 class="section-title">Reasons Why You're Amazing</h2>
+
+      <p class="section-intro">
+        Short reminders. No long speeches. Just facts.
+      </p>
+
+      <div class="reasons-grid">
+
+        <!-- REPLACE THE TEXT IN THESE BOXES -->
+
+        <div class="reason">
+          <span class="check">✓</span>
+          <span>You're there for the people who matter.</span>
+        </div>
+
+        <div class="reason">
+          <span class="check">✓</span>
+          <span>You make ordinary conversations memorable.</span>
+        </div>
+
+        <div class="reason">
+          <span class="check">✓</span>
+          <span>You have a heart bigger than you admit.</span>
+        </div>
+
+        <div class="reason">
+          <span class="check">✓</span>
+          <span>You make people feel less alone.</span>
+        </div>
+
+        <div class="reason">
+          <span class="check">✓</span>
+          <span>You're unapologetically, wonderfully you.</span>
+        </div>
+
+        <div class="reason">
+          <span class="check">✓</span>
+          <span>There are a hundred more reasons.</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PHOTO GALLERY -->
+
+    <section class="section gallery-section" id="gallery">
+
+      <div class="section-kicker">03 / moments in frames</div>
+
+      <h2 class="section-title">The Photo Gallery</h2>
+
+      <p class="section-intro">
+        A little collection of faces, places and moments.
+      </p>
+
+      <div class="gallery-grid" id="galleryGrid">
+
+        <!-- ADD YOUR PHOTOS TO THE IMAGES FOLDER -->
+
+        <button class="photo-card" data-photo="images/photo-1.jpg">
+          <span class="photo-placeholder">PHOTO ONE</span>
+        </button>
+
+        <button class="photo-card" data-photo="images/photo-2.jpg">
+          <span class="photo-placeholder">PHOTO TWO</span>
+        </button>
+
+        <button class="photo-card" data-photo="images/photo-3.jpg">
+          <span class="photo-placeholder">PHOTO THREE</span>
+        </button>
+
+        <button class="photo-card" data-photo="images/photo-4.jpg">
+          <span class="photo-placeholder">PHOTO FOUR</span>
+        </button>
+
+        <button class="photo-card" data-photo="images/photo-5.jpg">
+          <span class="photo-placeholder">PHOTO FIVE</span>
+        </button>
+
+        <button class="photo-card" data-photo="images/photo-6.jpg">
+          <span class="photo-placeholder">PHOTO SIX</span>
+        </button>
+
+      </div>
+
+      <p class="gallery-help">
+        To add photos: upload them into the repository's <b>images</b> folder,
+        then use the matching filenames above. Keep the filenames simple.
+      </p>
+
+    </section>
+
+    <!-- BIRTHDAY LETTER -->
+
+    <section class="section letter-section" id="letter">
+
+      <div class="section-kicker">04 / from me to you</div>
+
+      <h2 class="section-title">A Birthday Letter</h2>
+
+      <p class="section-intro">
+        A space for the words only you can write.
+      </p>
+
+      <div class="letter-card">
+
+        <div class="letter-label">A LETTER FOR BETU</div>
+
+        <div
+          class="letter-edit"
+          contenteditable="true"
+          spellcheck="true"
+          aria-label="Write your birthday letter here"
+        ></div>
+
+        <div class="letter-tip">
+          Write your letter here while previewing the page. To keep it permanently
+          on the website, copy your final words into the letter-edit area in
+          index.html and commit the change.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECRET MINI-GAME PLACEHOLDER -->
+
+    <section class="section game-section" id="game">
+
+      <div class="section-kicker">05 / one last secret</div>
+
+      <h2 class="section-title">A Little Secret</h2>
+
+      <div class="game-panel">
+
+        <div class="game-symbol">✦</div>
+
+        <h3 style="font:500 30px var(--serif);margin:12px 0;">
+          Something is waiting here.
+        </h3>
+
+        <p>
+          The secret mini-game is still under wraps.<br>
+          We'll build this part when you've decided how the surprise should work.
+        </p>
+
+        <div style="color:var(--champagne);font-size:9px;letter-spacing:.22em;margin-top:22px;">
+          COMING SOON
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="footer">
+      MADE WITH A LITTLE <span>✦</span> AND A LOT OF THOUGHT
+    </footer>
+
+  </main>
+
+  <!-- PHOTO ENLARGEMENT -->
+
+  <div class="lightbox" id="lightbox" aria-modal="true" role="dialog">
+
+    <button class="close" id="lightboxClose" aria-label="Close">×</button>
+
+    <button class="prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+
+    <img id="lightboxImage" src="" alt="Enlarged gallery photo">
+
+    <button class="next" id="lightboxNext" aria-label="Next photo">›</button>
+
   </div>
-</section>
 
-<footer>
-  MADE WITH LOVE, JUST FOR YOU. ✦
-</footer>
+  <!-- BACKGROUND MUSIC -->
 
-</main>
+  <audio id="backgroundMusic" preload="none" loop>
+    <source src="audio/music.mp3" type="audio/mpeg">
+  </audio>
 
-<!-- BACKGROUND MUSIC
-Add your licensed music file inside a folder named audio.
-Name it music.mp3.
--->
+  <script>
 
-<audio id="music" loop>
-  <source src="audio/music.mp3" type="audio/mpeg">
-</audio>
+    // OPENING SEQUENCE AND BACKGROUND MUSIC
 
-<script>
+    const openFileButton = document.getElementById("openFile");
+    const hero = document.querySelector(".hero");
+    const mainContent = document.getElementById("mainContent");
+    const backgroundMusic = document.getElementById("backgroundMusic");
 
-function openArchive() {
-  const archive = document.getElementById("archive");
-  archive.style.display = "block";
+    openFileButton.addEventListener("click", () => {
 
-  document.getElementById("music").play().catch(() => {});
+      hero.classList.add("hide");
 
-  setTimeout(() => {
-    document.getElementById("memories").scrollIntoView({
-      behavior: "smooth"
+      window.setTimeout(() => {
+
+        mainContent.classList.add("revealed");
+
+        document.getElementById("memories").scrollIntoView({
+          behavior: "smooth"
+        });
+
+      }, 650);
+
+      // Music starts after the visitor clicks the opening button.
+      backgroundMusic.volume = 0.32;
+      backgroundMusic.play().catch(() => {});
+
     });
-  }, 100);
-}
 
-function toggleJar() {
-  const box = document.getElementById("memoryBox");
 
-  box.style.display =
-    box.style.display === "block" ? "none" : "block";
-}
+    // MOBILE NAVIGATION
 
-function showPhoto(photo) {
-  document.getElementById("largePhoto").src = photo.src;
-  document.getElementById("lightbox").style.display = "flex";
-}
+    const menuToggle = document.getElementById("menuToggle");
+    const navlinks = document.getElementById("navlinks");
 
-function closePhoto() {
-  document.getElementById("lightbox").style.display = "none";
-}
+    menuToggle.addEventListener("click", () => {
+      navlinks.classList.toggle("open");
+    });
 
-function unlockMessage() {
-  document.getElementById("secretMessage").style.display = "block";
-}
+    navlinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navlinks.classList.remove("open");
+      });
+    });
 
-</script>
+
+    // MEMORY JAR
+
+    document.getElementById("openJar").addEventListener("click", () => {
+
+      const box = document.getElementById("memoryBox");
+
+      box.classList.toggle("open");
+
+      document.getElementById("openJar").textContent =
+        box.classList.contains("open") ? "CLOSE THE JAR" : "OPEN THE JAR";
+
+    });
+
+
+    // PHOTO GALLERY
+
+    const photoCards = Array.from(document.querySelectorAll(".photo-card"));
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+
+    let currentPhoto = 0;
+
+    photoCards.forEach((card, index) => {
+
+      const src = card.dataset.photo;
+      const img = new Image();
+
+      img.onload = () => {
+
+        card.innerHTML = "";
+
+        const visibleImage = document.createElement("img");
+
+        visibleImage.src = src;
+        visibleImage.alt = "Gallery photograph " + (index + 1);
+
+        card.appendChild(visibleImage);
+
+      };
+
+      img.onerror = () => {};
+
+      img.src = src;
+
+      card.addEventListener("click", () => {
+
+        currentPhoto = index;
+
+        showPhoto(currentPhoto);
+
+        lightbox.classList.add("open");
+
+      });
+
+    });
+
+
+    function showPhoto(index) {
+
+      currentPhoto = (index + photoCards.length) % photoCards.length;
+
+      lightboxImage.src = photoCards[currentPhoto].dataset.photo;
+
+    }
+
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+    }
+
+
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+
+    document.getElementById("lightboxPrev").addEventListener("click", () => {
+      showPhoto(currentPhoto - 1);
+    });
+
+    document.getElementById("lightboxNext").addEventListener("click", () => {
+      showPhoto(currentPhoto + 1);
+    });
+
+    lightbox.addEventListener("click", event => {
+
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+
+    });
+
+    document.addEventListener("keydown", event => {
+
+      if (!lightbox.classList.contains("open")) return;
+
+      if (event.key === "Escape") closeLightbox();
+
+      if (event.key === "ArrowLeft") showPhoto(currentPhoto - 1);
+
+      if (event.key === "ArrowRight") showPhoto(currentPhoto + 1);
+
+    });
+
+
+    // CUSTOM CURSOR: RED STAR + GLOWING AURA + SPARKLE TRAIL
+
+    const cursor = document.getElementById("customCursor");
+    const aura = document.getElementById("cursorAura");
+
+    const finePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    ).matches;
+
+    if (finePointer) {
+
+      document.body.classList.add("custom-cursor-active");
+
+      let pointerX = -100;
+      let pointerY = -100;
+      let auraX = -100;
+      let auraY = -100;
+
+      let lastSpark = 0;
+
+      document.addEventListener("mousemove", event => {
+
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+
+        cursor.style.left = pointerX + "px";
+        cursor.style.top = pointerY + "px";
+
+        cursor.classList.add("visible");
+        aura.classList.add("visible");
+
+        const now = performance.now();
+
+        if (now - lastSpark > 38) {
+
+          const spark = document.createElement("span");
+
+          spark.className = "cursor-spark";
+
+          spark.style.left = pointerX + "px";
+          spark.style.top = pointerY + "px";
+
+          document.body.appendChild(spark);
+
+          window.setTimeout(() => spark.remove(), 600);
+
+          lastSpark = now;
+
+        }
+
+      });
+
+
+      // AURA FOLLOWS THE STAR WITH A SOFT DELAY
+
+      function animateAura() {
+
+        auraX += (pointerX - auraX) * 0.22;
+        auraY += (pointerY - auraY) * 0.22;
+
+        aura.style.left = auraX + "px";
+        aura.style.top = auraY + "px";
+
+        requestAnimationFrame(animateAura);
+
+      }
+
+      animateAura();
+
+
+      document.addEventListener("mouseleave", () => {
+
+        cursor.classList.remove("visible");
+        aura.classList.remove("visible");
+
+      });
+
+      document.addEventListener("mouseenter", () => {
+
+        cursor.classList.add("visible");
+        aura.classList.add("visible");
+
+      });
+
+
+      // CURSOR GLOW INTENSIFIES OVER CLICKABLE ELEMENTS
+
+      document.querySelectorAll(
+        "a, button, [contenteditable='true']"
+      ).forEach(element => {
+
+        element.addEventListener("mouseenter", () => {
+
+          cursor.classList.add("hovering");
+          aura.classList.add("hovering");
+
+        });
+
+        element.addEventListener("mouseleave", () => {
+
+          cursor.classList.remove("hovering");
+          aura.classList.remove("hovering");
+
+        });
+
+      });
+
+    }
+
+  </script>
 
 </body>
 </html>
